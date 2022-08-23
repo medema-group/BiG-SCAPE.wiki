@@ -9,9 +9,9 @@
 $ git clone https://git.wur.nl/medema-group/BiG-SCAPE.git
 ```
 
-* Option 2: Download and decompress the [current version](https://git.wageningenur.nl/medema-group/BiG-SCAPE/-/archive/master/BiG-SCAPE-master.zip) of the code. In a terminal, this would be done with:
+* Option 2: Download and decompress the [current version](https://github.com/medema-group/BiG-SCAPE/archive/refs/heads/master.zip) of the code. In a terminal, this would be done with:
 ```
-$ wget https://git.wageningenur.nl/medema-group/BiG-SCAPE/-/archive/master/BiG-SCAPE-master.zip
+$ wget https://github.com/medema-group/BiG-SCAPE/archive/refs/heads/master.zip
 $ unzip BiG-SCAPE-master.zip && mv BiG-SCAPE-master/ BiG-SCAPE/
 ```
 

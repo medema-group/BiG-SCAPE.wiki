@@ -44,7 +44,7 @@ $ source activate bigscape
 For simplicity, it will be put in the same BiG-SCAPE folder but it can be located elsewhere. BiG-SCAPE has been tested with versions 31 and 32, and newer versions should work fine. Note that in this example, version 32 is used. Browse the different versions [here](ftp://ftp.ebi.ac.uk/pub/databases/Pfam/releases/).:
 ```
 (bigscape) $ cd BiG-SCAPE
-(bigscape) $ wget ftp://ftp.ebi.ac.uk/pub/databases/Pfam/releases/Pfam32.0/Pfam-A.hmm.gz && gunzip Pfam-A.hmm.gz 
+(bigscape) $ wget https://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz && gunzip Pfam-A.hmm.gz 
 (bigscape) $ hmmpress Pfam-A.hmm
 ```
 

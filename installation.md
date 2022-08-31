@@ -29,7 +29,7 @@ $ bash Miniconda3-latest-Linux-x86_64.sh
 Create a new environment and install all the packages listed above using the `environment.yml` file (see additional documentation about conda  [here](https://docs.conda.io/projects/conda/en/latest/user-guide/overview.html)).
 
 ```
-$ conda env create -f environment.yml
+$ conda env create -f bigscape_dependencies.yml
 ```
 
 Activate new environment (you should see a change in the prompt)

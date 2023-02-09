@@ -56,7 +56,7 @@ If you use Docker, copy the `run_bigscape` file from the repository and run it l
 
 ```
 $ mkdir ~/bin # not required if you already have that
-$ curl -q https://git.wageningenur.nl/medema-group/BiG-SCAPE/raw/master/run_bigscape > ~/bin/run_bigscape
+$ curl -q https://github.com/medema-group/BiG-SCAPE/blob/release_v1/run_bigscape > ~/bin/run_bigscape
 $ chmod a+x ~/bin/run_bigscape
 $ ~/bin/run_bigscape
 ```

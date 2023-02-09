@@ -65,7 +65,7 @@ See the [combined BiG-SCAPE/CORASON website](https://bigscape-corason.secondarym
 
 ##  :white_circle: Manual installation
 
-If you don't (or can't) use conda, you will need to download all the files from the repository (e.g. [from here](https://git.wageningenur.nl/medema-group/BiG-SCAPE/-/archive/master/BiG-SCAPE-master.zip)), download and prepare the Pfam database (see above) and have the following packages installed in your system:
+If you don't (or can't) use conda, you will need to download all the files from the repository (e.g. [from here](https://github.com/medema-group/BiG-SCAPE/wiki), download and prepare the Pfam database (see above) and have the following packages installed in your system:
 
 * Python (BiG-SCAPE development will focus on Python 3. We will try to keep compatibility with Python 2 as long as we can)
 * The [HMMER suite](http://hmmer.org/) (3.1b2+)

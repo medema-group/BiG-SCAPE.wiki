@@ -2,14 +2,7 @@
 
 ## :white_circle: Installation using conda
 
-### Copy the latest version of the BiG-SCAPE repository:
-
-* Option 1: Clone the repository if you have git
-```
-$ git clone https://git.wur.nl/medema-group/BiG-SCAPE.git
-```
-
-* Option 2: Download and decompress the [current version](https://github.com/medema-group/BiG-SCAPE/archive/refs/heads/master.zip) of the code. In a terminal, this would be done with:
+Download and decompress the [current version](https://github.com/medema-group/BiG-SCAPE/archive/refs/heads/master.zip) of the code. In a terminal, this would be done with:
 ```
 $ wget https://github.com/medema-group/BiG-SCAPE/archive/refs/heads/master.zip
 $ unzip BiG-SCAPE-master.zip && mv BiG-SCAPE-master/ BiG-SCAPE/

@@ -2,10 +2,10 @@
 
 ## :white_circle: Installation using conda
 
-Download and decompress the [current version](https://github.com/medema-group/BiG-SCAPE/archive/refs/heads/master.zip) of the code. In a terminal, this would be done with:
+Download and decompress the [current version](https://github.com/medema-group/BiG-SCAPE/releases/tag/v1.1.5) of the code. In a terminal, this would be done with:
 ```
-$ wget https://github.com/medema-group/BiG-SCAPE/archive/refs/heads/master.zip
-$ unzip BiG-SCAPE-master.zip && mv BiG-SCAPE-master/ BiG-SCAPE/
+$ wget https://github.com/medema-group/BiG-SCAPE/releases/tag/v1.1.5
+$ unzip BiG-SCAPE-1.1.5.zip
 ```
 
 Although each library could be installed on its own, the use of a virtual environment is highly recommended. Here is a quick guide of BiG-SCAPE installation using Miniconda

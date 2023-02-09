@@ -28,7 +28,7 @@ $ conda env create -f bigscape_dependencies.yml
 Activate new environment (you should see a change in the prompt)
 
 ```
-$ source activate bigscape
+$ conda activate bigscape
 (bigscape) $
 ```
 

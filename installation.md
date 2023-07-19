@@ -52,16 +52,18 @@ To deactivate the environment do `source deactivate`.
 
 ## :white_circle: Docker (Linux-like systems)
 
-If you use Docker, copy the `run_bigscape` file from the repository and run it like so:
+If you use Docker, download the [`run_bigscape`](https://github.com/medema-group/BiG-SCAPE/blob/master/run_bigscape) file from the repository using a web browser or from the command line:
 
 ```
-$ mkdir ~/bin # not required if you already have that
-$ curl -q https://raw.githubusercontent.com/medema-group/BiG-SCAPE/master/run_bigscape > ~/bin/run_bigscape
-$ chmod a+x ~/bin/run_bigscape
-$ ~/bin/run_bigscape
+$ curl -q https://raw.githubusercontent.com/medema-group/BiG-SCAPE/master/run_bigscape > run_bigscape
 ```
 
-See the [combined BiG-SCAPE/CORASON website](https://bigscape-corason.secondarymetabolites.org/installation/index.html) for more detailed instructions and an example.
+Then, change permissions to be able to execute the file, and run it:
+
+```
+$ chmod a+x run_bigscape
+$ run_bigscape
+```
 
 ##  :white_circle: Manual installation
 

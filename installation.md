@@ -4,8 +4,8 @@
 
 Download and decompress the [current version](https://github.com/medema-group/BiG-SCAPE/archive/refs/tags/v1.1.5.zip) of the code. In a terminal, this would be done with:
 ```
-$ wget https://github.com/medema-group/BiG-SCAPE/archive/refs/tags/v1.1.5.zip
-$ unzip BiG-SCAPE-1.1.5.zip
+$ wget https://github.com/medema-group/BiG-SCAPE/archive/refs/tags/v1.1.9.zip
+$ unzip BiG-SCAPE-1.1.9.zip
 ```
 
 Although each library could be installed on its own, the use of a virtual environment is highly recommended. Here is a quick guide of BiG-SCAPE installation using Miniconda

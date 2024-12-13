@@ -1,6 +1,6 @@
 ## How BiG-SCAPE Cluster works, in a nutshell
 
-BiG-SCAPE 2 can be run in 3 [workflows](BiG-SCAPE_Worflows): [Cluster](BiG-SCAPE-Workflows#big-scape-cluster), 
+BiG-SCAPE 2 can be run in 3 [workflows](BiG-SCAPE_Workflows): [Cluster](BiG-SCAPE-Workflows#big-scape-cluster), 
 [Query](BiG-SCAPE-Workflows#big-scape-query), and [Benchmark](BiG-SCAPE-Workflows#big-scape-benchmark).
 
 `bigscape cluster` performs clustering of BGCs into GCFs. This is the equivalent of running BiG-SCAPE 1’s 

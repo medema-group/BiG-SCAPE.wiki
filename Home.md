@@ -37,5 +37,7 @@ Learn more about the BiG-SCAPE modes and options with python `bigscape.py --help
 - [GCF Calling](GCF-Calling)
 - [Config File](Config-File)
 - [Parameters](Parameters)
+- [Tutorials](Tutorials)
+- [Changelog](Changelog)
 
 

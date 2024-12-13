@@ -93,7 +93,6 @@ BiG-SCAPE 2 lets users interact with their result data via an interactive UI, wh
         - iii) Here, and in d) when using [Protocluster or Protocore](antiSMASH_Record_types) as the record type, the entire `.gbk` is shown, and domains/ORFs not belonging to the relevant record are faded.
 
 ![UI_numbers](https://github.com/medema-group/BiG-SCAPE/wiki/figures/UI_numbers_SS.png)
-![UI_numbers](https://github.com/CatarinaCarolina/Test_BS_Wiki/wiki/figures/UI_numbers_SS.png)
 Fig 2. Screenshot of BiG-SCAPE 2.0 user interface (example: JK1 dataset, CC ## run in Cluster mode, using `--record type protocluster`, `--mix`, `--classify none`, and otherwise with all default parameters).
 
 # BiG-SCAPE Query
@@ -137,8 +136,6 @@ BiG-SCAPE Benchmark outputs a subfolder for each analyzed cutoff (`cutoff_[used 
 Finally, these metrics are summarized over all cutoffs found in the BiG-SCAPE/SLiCE run `Benchmark_summary_[label].tsv` as well as a `Scores_per_cutoff_[label].png` plot focused around the V-measure (Fig 3.).
 
 ![docu_benchmark](https://github.com/medema-group/BiG-SCAPE/wiki/figures/docu_benchmark.png)
-![docu_benchmark](https://github.com/CatarinaCarolina/Test_BS_Wiki/wiki/figures/docu_benchmark.png)
-
 Fig 3. (left) Heatmap visualization of the confusion matrix showing the overlap of membership assignments between curated and computed GCF. (right) Plotted summary of benchmark metrics per used cutoff.
 
 _Note: As you can see, BiG-SCAPE Benchmark is quite a different use-case when compared to the Cluster and Query workflows. Therefore, in the following sections, when we say BiG-SCAPE 2, we are primarily referring to BiG-SCAPE 2 Cluster & BiG-SCAPE 2 Query._

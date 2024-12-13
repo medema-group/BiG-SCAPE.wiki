@@ -4,7 +4,7 @@ This section contains a few simple use case tutorials that are meant to get a be
 
 ### BiG-SCAPE Cluster
 
-[Install BiG-SCAPE](Installing-and-Running-BiG-SCAPE) and download this dataset.
+[Install BiG-SCAPE](Installing-and-Running-BiG-SCAPE) and download this [dataset](https://zenodo.org/records/14446826).
 
 Now lets actually run BiG-SCAPE 2. The first command should take approximately 1 minute, and will let you explore both a mix bin, where all BGC records are compared to each other in a pairwise manner, as well as antiSMASH product category based bins, where BGC records are grouped by their respective categories. Let [this section](BiG-SCAPE-Workflows#output-interactive-visualization) be your guide in these explorations.
 

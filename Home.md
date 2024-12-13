@@ -1,25 +1,41 @@
-# Introduction
+## How BiG-SCAPE Cluster works, in a nutshell
 
----
+BiG-SCAPE 2 can be run in 3 [workflows](BiG-SCAPE_Worflows): [Cluster](BiG-SCAPE-Workflows#big-scape-cluster), 
+[Query](BiG-SCAPE-Workflows#big-scape-query), and [Benchmark](BiG-SCAPE-Workflows#big-scape-benchmark).
 
-## What is BiG-SCAPE
+`bigscape cluster` performs clustering of BGCs into GCFs. This is the equivalent of running BiG-SCAPE 1’s 
+bigscape.py. With `bigscape query` you can search for BGCs that show similarity to a user provided query 
+BGC/.gbk, and `bigscape benchmark` compares the results of a BiG-SCAPE 2 Cluster mode run, BiG-SCAPE 1 
+run or [BiG-SLiCE](https://github.com/medema-group/bigslice) run against a user-provided set 
+of BGC <-> GCF assignments.
 
-Bioinformatically, mining (meta)genomes for **Biosynthetic Gene Clusters** (BGCs) encoding the production of Secondary Metabolites has become a key strategy for Naturel Product discovery. At the single-genome basis, this process is performed by tools such as [antiSMASH](https://antismash.secondarymetabolites.org).
+BiG-SCAPE Cluster reads BGC information stored in [antiSMASH](https://antismash.secondarymetabolites.org) 
+processed GenBank files, and uses a phmm([profile hidden Markov Models](https://www.ebi.ac.uk/training/online/courses/pfam-creating-protein-families/what-are-profile-hidden-markov-models-hmms/)) database (commonly, [Pfam](http://pfam.xfam.org/)) database 
+and `hmmscan` from the [HMMER](http://hmmer.org/) suite to predict protein protein domains in each sequence, 
+thus summarizing each BGC as a linear set of protein domains. BGCs can be grouped in bins by their given 
+[antiSMASH class/category](https://docs.antismash.secondarymetabolites.org/glossary/#protocluster-types), 
+or grouped into a single mixed bin (by using --mix). For every pair of BGCs in the bin, the pair is first 
+aligned (based on a user-defined alignment mode) which allows the [region to compare](Defining_the_comparable_region) 
+to be defined. Then, the pairwise [distance](Distance_Calculation) between the pair of BGCs is calculated as the 
+weighted combination of the Jaccard, Adjacency Index (AI) and Domain Sequence Similarity (DSS) indices 
+(more detail [here](Distance_Calculation#Weight_Distribution)). A cutoff is then applied to these distance 
+values, and clustering with [Affinity propagation](http://www.psi.toronto.edu/affinitypropagation/faq.html) is 
+applied to generate Gene Cluster Families (GCFs). BiG-SCAPE 2 also allows more than one cutoff to be provided 
+per run, in which case a set of GCFs will be generated for each cutoff.
 
-When studying large sets of genomes and metagenomes, it becomes essential to perform analyses at a large scale. **BiG-SCAPE** (Biosynthetic Gene Similarity Clustering and Prospecting Engine) is a tool that calculates distances between BGCs in order to map the BGC diversity onto sequence similarity networks, which are then processed for automated reconstruction of Gene Cluster Families, groups of gene clusters that encode biosynthesis of highly similar or identical molecules. BiG-SCAPE's interactive visualizations of these similarity networks allows effective exploration of the diversity of BGCs, linking them to knowledge from reference data within the [MIBiG repository](https://mibig.secondarymetabolites.org/)
+Learn more about the BiG-SCAPE modes and options with python `bigscape.py --help`, the [tutorials](Tutorials) or by reading through this wiki. We suggest going through this wiki in the following order:
 
-## How does it work in a nutshell
+- [Installing and Running BiG-SCAPE](Installing-and-Running-BiG-SCAPE)
+- [BiG-SCAPE Workflows](BiG-SCAPE-Workflows)
+- [SQLite Database](SQLite-Database)
+- [MIBiG & References](MIBiG-&-References)
+- [antiSMASH Record Types](antiSMASH-Record-Types)
+- [BiG-SCAPE Classes](BiG-SCAPE-Classes)
+- [Domain Detection](Domain-Detection)
+- [Defining the Comparable Region](Defining-the-Comparable-Region)
+- [Distance Calculation](Distance-Calculation)
+- [GCF Calling](GCF-Calling)
+- [Config File](Config-File)
+- [Parameters](Parameters)
 
-BiG-SCAPE (recursively) reads BGC information stored as GenBank files from the [input](input) folder (which, preferrably, corresponds to identified gene clusters with a tool like [antiSMASH](https://antismash.secondarymetabolites.org/)).
 
-BiG-SCAPE then uses the [Pfam database](http://pfam.xfam.org/) and `hmmscan` from the HMMER suite to [predict Pfam domains](domain_prediction) in each sequence, thus summarizing each BGC as a linear string of Pfam domains.
-
-For every pair of BGCs in the set, the pairwise distance between them is calculated as the weighted combination of the [Jaccard](distance#jaccard), [Adjacency Index (AI)](distance#ai) and [Domain Sequence Similarity (DSS)](distance#dss) indices. Two types of output are generated: text files which include [Network files](output#network_files) and an [Interactive visualization](output#interactive_visualization). Different cutoff values for the distances can be taken into account in one or multiple runs (i.e. only pairs with Raw Distance < `cutoff` are written in the final `.network` file).
-
-The distances for each cutoff value will be used to [automatically define](GCFs and GCCs) 'Gene Cluster Families' (GCFs) and 'Gene Cluster Clans' (GCCs).
-
-By default, BiG-SCAPE uses the `/product` information of antiSMASH-processed GenBank files to separate the analysis into eight [BiG-SCAPE classes](BiG-SCAPE classes). Each has different (tuned) sets of [weights](distance indices weights) for the distance components. You can also choose to combine all BGC classes into a single network file (`--mix`) and deactivate the default classification (`--no_classify`). It is also possible to prevent analysis of any of the BiG-SCAPE classes by using the `--banned_classes` parameter.
-
-Learn more about the BiG-SCAPE options with `python bigscape.py -h` or by going to the specific [wiki page](parameters).
-
-See the related pages in the wiki for more detailed information.

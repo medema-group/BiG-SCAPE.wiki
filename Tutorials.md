@@ -21,7 +21,7 @@ bigscape cluster -i JK1_tutorial/ -o JK1_tutorial_out -p pfam/Pfam-A.hmm --mix -
 With the next command you will re-run the same dataset, but this time using the `protocluster` [record type](antiSMASH-Record-Types), instead of the default `region`. Try finding the GCFs that are linked by topological links. (Hint: you need to search in the `mix` bin). To help us find this run quicker in the UI’s Run dropdown, we will also add a label.
 
 ```
-bigscape cluster -i data/JK1_tutorial/ -o data/JK1_tutorial_out -p /pfam/Pfam-A.hmm --mix --record-type protocluster --label protocluster
+bigscape cluster -i JK1_tutorial/ -o JK1_tutorial_out -p /pfam/Pfam-A.hmm --mix --record-type protocluster --label protocluster
 ```
 
 ### BiG-SCAPE Query

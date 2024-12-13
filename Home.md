@@ -10,7 +10,7 @@ run or [BiG-SLiCE](https://github.com/medema-group/bigslice) run against a user-
 of BGC <-> GCF assignments.
 
 BiG-SCAPE Cluster reads BGC information stored in [antiSMASH](https://antismash.secondarymetabolites.org) 
-processed GenBank files, and uses a phmm([profile hidden Markov Models](https://www.ebi.ac.uk/training/online/courses/pfam-creating-protein-families/what-are-profile-hidden-markov-models-hmms/)) database (commonly, [Pfam](http://pfam.xfam.org/)) database 
+processed GenBank files, and uses a phmm([profile hidden Markov Models](https://www.ebi.ac.uk/training/online/courses/pfam-creating-protein-families/what-are-profile-hidden-markov-models-hmms/)) database (commonly, [Pfam](http://pfam.xfam.org/)) 
 and `hmmscan` from the [HMMER](http://hmmer.org/) suite to predict protein protein domains in each sequence, 
 thus summarizing each BGC as a linear set of protein domains. BGCs can be grouped in bins by their given 
 [antiSMASH class/category](https://docs.antismash.secondarymetabolites.org/glossary/#protocluster-types), 

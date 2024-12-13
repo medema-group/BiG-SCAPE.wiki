@@ -53,10 +53,10 @@ Run BiG-SCAPE through docker using the docker run command:
 ```
 docker run \
     --volume your_root_data_dir:/home/data \
-    --detatch=false \
+    --detach=false \
     --rm \
     --user=$(id -u):$(id -g) \
-    TODO: DOCKER URL \
+    ghcr.io/medema-group/big-scape:2.0.0-beta.1 \
     # arguments from here are the same as using bigscape.py normally
     cluster \
     -i /home/data/your_input \
@@ -82,10 +82,10 @@ Can use a command as such:
 ```
 docker run \
     --volume /home/example/data:/home/data \
-    --detatch=false \
+    --detach=false \
     --rm \
     --user=$(id -u):$(id -g) \
-    TODO: DOCKER URL \
+    ghcr.io/medema-group/big-scape:2.0.0-beta.1 \
     cluster \
     -i /home/data/input/genome_1 \
     -o /home/data/output/genome_1\

@@ -97,5 +97,6 @@ The BiG-SCAPE logic has been separated into three workflows:
 #### Output
 
 - GCF heatmap: genomes are clustered solely on GCF presence/absence, and no longer based on family similarity.
+- BiG-SCAPE's 'BGC per Genome' statistic is based on the 'ORGANISM' field in the genbank file. If that field is not filled, v1.1.8 uses the filename instead, while in v2 these are grouped into 'Unknown'.
 
 The entire code-base was completely refactored, resulting in numerous other small changes and fixes, for a full list see the git shortlog.

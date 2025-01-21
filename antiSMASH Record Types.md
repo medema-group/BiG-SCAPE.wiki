@@ -4,6 +4,8 @@ When `protocluster` or `protocore` record types are used, records within a 'chem
 
 For every `.gbk`, BiG-SCAPE will try to extract the requested record type, if this is not present, BiG-SCAPE will try to extract the next higher level record type, i.e. if a `proto_core` feature is not present, BiG-SCAPE will look for a `protocluster` feature, and so on and so forth. The record type hierarchy is: `region` > `cand_cluster` > `protocluster` > `proto_core`.
 
+_Note: We advise new users to stick with either `region` or `protocluster`, as `cand_cluster` and `proto_core` will require more careful consideration of input data features and interpretation of results. Please refer to the [antiSMASH Documentation](https://docs.antismash.secondarymetabolites.org/understanding_output/regions/) for a full, comprehensive, description of how these records are generated and what features they include._
+
 ## Sim-links and Topo-links
 
 When making use of the record types that yield more than one record per region, two types of links can be made between records:

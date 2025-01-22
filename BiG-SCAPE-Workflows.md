@@ -8,11 +8,27 @@ Clustering mode - BiG-SCAPE 2 performs clustering of BGCs into GCFs. This is the
 
 ## Input
 
-BiG-SCAPE 2 has primarily been designed to work with [antiSMASH](https://docs.antismash.secondarymetabolites.org/) processed `.gbk` files, and will (recursively) look for these files in the `--input-dir`/`--gbk-dir`.
+BiG-SCAPE 2 has primarily been designed to work with [antiSMASH](https://docs.antismash.secondarymetabolites.org/) processed `.gbk` files, and will (recursively) look for these files in the `--input-dir`/`--gbk-dir`. At minimum, these .gbk files need to contain CDS and Sequence features. To get the most out of BiG-SCAPE 2, use .gbk files outputted by [antiSMASH](https://antismash.secondarymetabolites.org/).
 
 By default, only files with the strings `cluster` (antiSMASH 4) or `'region'` (antiSMASH 5+) in their name will be included, and files with the string `final` in their name will be excluded. These defaults can be adjusted with the `--include-gbk` and `--exclude-gbk` parameters. The filenames will correspond to the BGC names in the output and interactive visualization.
 
 If two different files share the same name, BiG-SCAPE 2 can, in principle, handle these conflicts as internally each file is hashed based on its content. However we strongly advise against using duplicated names for different files, as it will likely lead to confusion when processing and interpreting results.
+
+BiG-SCAPE parses various features to validate correct antiSMASH formatting of input files. antiSMASH 4 .gbk files should contain one and only one cluster feature with qualifiers `product=[class]'`, `note=Cluster number: [number]` and `contig_edge=[True/False]`. 
+antiSMASH version detection is possible for versions above 5 due to the included COMMENT field in the gbk header: 
+COMMENT     ##antiSMASH-Data-START##
+        	           Version  	:: 6.1.1
+	                            …
+        	           ##antiSMASH-Data-END##
+If this field is not present, BiG-SCAPE will parse these files as antiSMASH version 4. antiSMASH >=5 `.gbk` files should contain one and only one `region` feature with one or more `cand_cluster`, `protocluster` and `proto_core` features. Each of these features should at minimum have the following qualifiers:
+
+| **feature** | **region** | **cand_cluster** | **protocluster** | **proto_core** |
+| -------- | -------- | -------- | -------- | -------- |
+| qualifiers | region_number | candidate_cluster_number | product | product |
+| | product | product | protocluster_number | protocluster_number |
+| | candidate_cluster_numbers | protoclusters | contig_edge (bool) | |
+| | contig_edge (bool) | kind | | |
+| | | contig_edge | | |
 
 Furthermore non-antiSMASH processed `.gbk` files can, in principle, be used by toggling the `--force-gbk` option. BiG-SCAPE 2 will still require these alternative `.gbks` to contain `CDS` and `Sequence` features, and you will need to either adjust the `--include-gbk` defaults, or add ‘region’/’cluster’ to the file names. Please note that this feature is in its beta state and has not been extensively tested, so use with caution.
 
@@ -56,7 +72,8 @@ BiG-SCAPE 2 output can be divided into several file categories:
         - orf-based comparable region coordinates
         - BiG_SCAPE distance and distance components (DSS, Jaccard and Adjacency indexes).
         - Alignment mode
-        - Extend strategy 
+        - Extend strategy
+    - A `topolinks.network` tsv file for each relevant run/cutoff which contained record type other than ‘region’. This file is an edge list in which nodes are records and edges are topological links. It allows viewing and loading of topological links/edges into third party software such as cytoscape.
     - A `clustering_c[cutoff].tsv` file with the BGC -> GCF assignments.
     - A `record_annotations.tsv` file with information about each BGC that was successfully processed in the input. This includes: 
         - BGC record name

@@ -190,3 +190,4 @@ Select both created networks and use the Merge option in Tools to intersect-merg
 
 Import the `record_annotations.tsv` as a node table. Now you have all attributes from this file available to use for filtering, coloring, etc.
 
+If these are available, loading topological links can be done with the `topolinks.network` tsv file. This file is an edge list in which nodes are records and edges are topological links.

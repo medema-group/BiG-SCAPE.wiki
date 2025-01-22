@@ -10,7 +10,7 @@ Clustering mode - BiG-SCAPE 2 performs clustering of BGCs into GCFs. This is the
 
 BiG-SCAPE 2 has primarily been designed to work with [antiSMASH](https://docs.antismash.secondarymetabolites.org/) processed `.gbk` files, and will (recursively) look for these files in the `--input-dir`/`--gbk-dir`.
 
-#### Input file filtering
+#### Input file selection
 
 By default, only files with the strings `cluster` (antiSMASH 4) or `'region'` (antiSMASH 5+) in their name will be included, and files with the string `final` in their name will be excluded. These defaults can be adjusted with the `--include-gbk` and `--exclude-gbk` parameters. The filenames will correspond to the BGC names in the output and interactive visualization.
 

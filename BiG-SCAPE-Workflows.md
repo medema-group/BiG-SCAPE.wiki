@@ -73,7 +73,7 @@ BiG-SCAPE 2 output can be divided into several file categories:
         - BiG_SCAPE distance and distance components (DSS, Jaccard and Adjacency indexes).
         - Alignment mode
         - Extend strategy
-    - A `topolinks.network` tsv file for each relevant run/cutoff which contained record type other than ‘region’. This file is an edge list in which nodes are records and edges are topological links. It allows viewing and loading of topological links/edges into third party software such as cytoscape.
+    - A `topolinks.network` tsv file for each relevant run/cutoff which featured record type other than `region`. This file is an edge list in which nodes are records and edges are topological links. It allows viewing and loading of topological links/edges into third party software such as cytoscape.
     - A `clustering_c[cutoff].tsv` file with the BGC -> GCF assignments.
     - A `record_annotations.tsv` file with information about each BGC that was successfully processed in the input. This includes: 
         - BGC record name

@@ -22,9 +22,9 @@ COMMENT     ##antiSMASH-Data-START##
         	           ##antiSMASH-Data-END##
 If this field is not present, BiG-SCAPE will parse these files as antiSMASH version 4. antiSMASH >=5 `.gbk` files should contain one and only one `region` feature with one or more `cand_cluster`, `protocluster` and `proto_core` features. Each of these features should at minimum have the following qualifiers:
 
-| **feature** | **region** | **cand_cluster** | **protocluster** | **proto_core** |
+| **Feature** | **`region`** | **`cand_cluster`** | **`protocluster`** | **`proto_core`** |
 | -------- | -------- | -------- | -------- | -------- |
-| qualifiers | region_number | candidate_cluster_number | product | product |
+| **Qualifiers** | region_number | candidate_cluster_number | product | product |
 | | product | product | protocluster_number | protocluster_number |
 | | candidate_cluster_numbers | protoclusters | contig_edge (bool) | |
 | | contig_edge (bool) | kind | | |

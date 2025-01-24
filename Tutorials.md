@@ -179,6 +179,7 @@ Adjust the Column types of the following columns:
 
 - All remaining columns: Edge Attribute
 
+_Note: Whenever working with record type other than `region`, the source and target nodes will be `Full_name_a` and `Full_name_b`, as these correspond to the subrecords in each GBK._
 
 Import the `clustering_cutoff.tsv` file also as a network, in the same network collection
 
@@ -186,8 +187,15 @@ Adjust the Column types of the following columns:
 - GBK: Source Node
 - All other columns: Source Node Attribute
 
-Select both created networks and use the Merge option in Tools to intersect-merge them, which will create a third, merged network.
+Select both created networks and use the Merge option in Tools to union-merge them, which will create a third, merged network.
 
 Import the `record_annotations.tsv` as a node table. Now you have all attributes from this file available to use for filtering, coloring, etc.
 
 If these are available, loading topological links can be done with the `topolinks.network` tsv file. This file is an edge list in which nodes are records and edges are topological links.
+
+To do this, follow these steps:
+- Import the `topolinks.network`as a network. Follow source and target node considerations as above. Do not change the 'Type' annotation.
+- Select the topolinks network as well as the previously created merged network, and union-merge these two.
+- Select the newly merged network.
+- Go to Style, and select edge at the bottom tab.
+- Change the `column` to 'interaction', `mapping` type to 'disrete mapping', and `topoly` to 'dash', and make sure `interacts with` is set to 'solid'. 

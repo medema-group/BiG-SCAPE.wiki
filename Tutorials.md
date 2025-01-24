@@ -167,19 +167,19 @@ To visualize the entire network, with its singletons, toggle `Visualize all` in 
 Import the `.network` file as a network
 Adjust the Column types of the following columns:
 
--  GBK_a: Source Node
--  Record_Type_a: Source Node Attribute
--  Record_Number_a: Source Node Attribute
--  ORF_coords_a: Source Node Attribute
+- Full_name_a: Source Node
+- GBK_a: Source Node Attribute
+- Record_Type_a: Source Node Attribute
+- Record_Number_a: Source Node Attribute
+- ORF_coords_a: Source Node Attribute
 
-- GBK_b: Target Node
+- Full_name_b: Target Node
+- GBK_b: Target Node Attribute
 - Record_Type_b: Target Node Attribute
 - Record_Number_b: Target Node Attribute
 - ORF_coords_b: Target Node Attribute
 
 - All remaining columns: Edge Attribute
-
-_Note: Whenever working with record type other than `region`, the source and target nodes will be `Full_name_a` and `Full_name_b`, as these correspond to the subrecords in each GBK._
 
 Import the `clustering_cutoff.tsv` file also as a network, in the same network collection
 

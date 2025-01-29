@@ -8,7 +8,11 @@ BiG-SCAPE 1 defined eight classes to separate clusters into, based on the produc
 
 ## Classify based on antiSMASH class/category
 
-BiG-SCAPE 2 allows classification based on [antiSMASH classes ](https://docs.antismash.secondarymetabolites.org/glossary/#protocluster-types) (e.g. T1PKS), or antiSMASH categories (broader grouping of product types, e.g. PKS) to run analyses on class/category-based bins. Can be used in combination with `--legacy-weights` if BGC `.gbks` have been produced by antiSMASH version6 or higher. For older antiSMASH versions, either use `--classify legacy` or do not select `--legacy-weights`, thereby performing the weighted distance calculations based on the generic 'mix' weights.
+BiG-SCAPE 2 allows classification based on [antiSMASH classes](https://docs.antismash.secondarymetabolites.org/glossary/#protocluster-types) (e.g. T1PKS), or antiSMASH categories (broader grouping of product types, e.g. PKS) to run analyses on class/category-based bins. Can be used in combination with `--legacy-weights` if BGC `.gbks` have been produced by antiSMASH version6 or higher. For older antiSMASH versions, either use `--classify legacy` or do not select `--legacy-weights`, thereby performing the weighted distance calculations based on the generic 'mix' weights.
+
+Default: `--classify category`
+
+_Note: Consider classification choices carefully especially when running datasets including `GBKs` which have been processed with several antiSMASH versions. For example, since antiSMASH categories have only been introduced in antiSMASH 6, mixing output from antiSMASH versions 5 and 6 with `--classify category` will create a `categoryless` bin for all `GBKs` which have been outputted by antiSMASH 5, and category-based bins for all `GBKs` outputted by antiSMASH 6._
 
 ## Hybrids
 

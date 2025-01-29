@@ -1,6 +1,8 @@
 # Alignment mode
 
-Given the predictive nature of BGC data, and the inherent challenges that come with defining BGC borders, it might not always be desirable to compare the complete `region` as outputted from [antiSMASH](https://docs.antismash.secondarymetabolites.org/). To select the domains predicted in each BGC for the distance calculation, i.e define the comparable region between two BGC records, BiG-SCAPE 2 makes use of three strategies: `local`, `glocal` and `global`, which can be selected with `--alignment-mode`. `--alignment mode auto` is also available, which uses `glocal` mode when at least one of the BGC records in each pair has the `contig_edge` annotation from antiSMASH v4+, otherwise use `global` mode on that pair. 
+Given the predictive nature of BGC data, and the inherent challenges that come with defining BGC borders, it might not always be desirable to compare the complete `region` as outputted from [antiSMASH](https://docs.antismash.secondarymetabolites.org/). To select the domains predicted in each BGC for the distance calculation, i.e define the comparable region between two BGC records, BiG-SCAPE 2 makes use of three strategies: `local`, `glocal` and `global`, which can be selected with `--alignment-mode`. `--alignment mode auto` is also available, which uses `glocal` mode when at least one of the BGC records in each pair has the `contig_edge` annotation from antiSMASH v4+, otherwise use `global` mode on that pair.
+
+Default: `--alignment-mode glocal`
 
 ## Global
 
@@ -37,6 +39,8 @@ In this mode BiG-SCAPE will use `glocal` when at least one of the BGCs in each p
 # Extend Strategy
 
 In (G)Local mode, for each pair of records, BiG-SCAPE will first find the longest common substring (LCS), and then tries to extend from the LCS outwards to the edges of the BGC records, to find the (internal) coordinates/edges of each BGC record that correspond to the highest common domain content shared between both BGCs. BiG-SCAPE 2 can do this with one of three available extend strategies: `legacy` (the same principle as present in BiG-SCAPE 1), `simple match`, and `greedy`.
+
+Default: `--extend-strategy legacy`
 
 ## Legacy
 

@@ -14,7 +14,7 @@ In the extension stage the selection of domains is extended for the BGC with lea
 
 # Anchor File
 
-This file contains a list of domains which will be given a special weight in the [DSS](distance) index. The file should contain at least one column with the hmm model id and, optionally, a second column (separated by a tab) with a comment. By default, BiG-SCAPE will use the included `anchor_domains.txt` [file](https://git.wageningenur.nl/medema-group/BiG-SCAPE/blob/97d616c56930f27cf66424f81242564a7ed0d501/anchor_domains.txt) but the user can specify her own file with the `--anchorfile ANCHORFILE` option.
+This file contains a list of domains which will be given a special weight in the DSS index. The file should contain at least one column with the hmm model id and, optionally, a second column (separated by a tab) with a comment. By default, BiG-SCAPE will use the included `anchor_domains.txt` [file](https://git.wageningenur.nl/medema-group/BiG-SCAPE/blob/97d616c56930f27cf66424f81242564a7ed0d501/anchor_domains.txt) but the user can specify her own file with the `--anchorfile ANCHORFILE` option.
 
 # BiG-SCAPE classes
 
@@ -88,7 +88,7 @@ Note that at the time being, BiG-SCAPE does not do any particular analysis for a
   + **domains** For each domain found in the analysis, three files are generated:
       - fasta file: Contains the sequences of the same domain from all the proteins from all BGCs
       - stk file: Alignment of each of the sequences using `hmmalign` in stockholm format
-      - algn file: Fasta file with the aligned domains in fasta format (parsed from the stockholm file). These are the sequences that will be used in [DSS](distance)
+      - algn file: Fasta file with the aligned domains in fasta format (parsed from the stockholm file). These are the sequences that will be used in DSS
   + **domtable** Raw output from domain prediction on each BGC's proteins sequences using `hmmscan`
   + **fasta** Protein sequences from each BGC. Extracted from the CDS features in the GenBank file.
   + **pfd** Parsed results from the domtable file in a tab-separated format. These results have already been filtered for overlapping domains. Columns: Cluster name, (per-domain) score, gene id (if present), envelope coordinate from, envelope coordinate to (of the domain prediction, in amino acids), pfam id, pfam descriptor, start coordinate gene, end coordinate gene, internal cds header.
@@ -104,7 +104,7 @@ Note that at the time being, BiG-SCAPE does not do any particular analysis for a
 ### Network files
 
 Each run will generate its own set of output files which can be used for analysis using other tools (e.g. Cytoscape):
-* **Network_Annotations_Full.tsv** a tab-separated file with information about each BGC that was successfully processed in the [input](input). This includes: BGC name, the original accesion ID from the GenBank file, the description from the original GenBank file, the antiSMASH product prediction, the [BiG-SCAPE class](BiG-SCAPE classes), the organism tag from the original GenBank file, and finally, the taxonomy string also from the GenBank file.
+* **Network_Annotations_Full.tsv** a tab-separated file with information about each BGC that was successfully processed in the input. This includes: BGC name, the original accesion ID from the GenBank file, the description from the original GenBank file, the antiSMASH product prediction, the BiG-SCAPE class, the organism tag from the original GenBank file, and finally, the taxonomy string also from the GenBank file.
 * Folders for each BiG-SCAPE class which contain:
   - **The .network file**. One file for each cutoff selected.
   - **The Network Annotation file** with the BGCs used for this particular class
@@ -228,7 +228,7 @@ By default, BiG-SCAPE runs will have a name such as `YYYY-MM-DD_HH-MM-SS_[extra]
 -i INPUTDIR, --inputdir INPUTDIR
 ```
 
-Specify a path with the starting point to look for `.gbk` files. If empty, the search will start where the BiG-SCAPE files are located. The search is recursive. See more information [here](input)
+Specify a path with the starting point to look for `.gbk` files. If empty, the search will start where the BiG-SCAPE files are located. The search is recursive. See more information here
 
 
 ## Output folder
@@ -237,7 +237,7 @@ Specify a path with the starting point to look for `.gbk` files. If empty, the s
 -o OUTPUTDIR, --outputdir OUTPUTDIR
 ```
 
-Output directory, this will contain all output data files. See its structure and more details about each type of result [here](output)
+Output directory, this will contain all output data files. See its structure and more details about each type of result here
 
 
 ## Include string
@@ -265,7 +265,7 @@ If any string in this list occurs in the filename, this file will not be used fo
 --pfam_dir PFAM_DIR
 ```
 
-Location of Pfam files. Default is same location of BiG-SCAPE. See how to prepare these files in the [installation instructions](installation)
+Location of Pfam files. Default is same location of BiG-SCAPE. See how to prepare these files in the installation instructions.
 
 
 ## Cores
@@ -305,7 +305,7 @@ Toggle to activate. This will include BGCs that don't have a distance lower than
 -d DOMAIN_OVERLAP_CUTOFF, --domain_overlap_cutoff DOMAIN_OVERLAP_CUTOFF
 ```
 
-Specify at which overlap percentage domains are considered to overlap. Domain with the best score is kept (default=0.1). See also [domain prediction](domain prediction).
+Specify at which overlap percentage domains are considered to overlap. Domain with the best score is kept (default=0.1).
 
 
 ## Minimum size
@@ -323,7 +323,7 @@ Provide the minimum size of a BGC to be included in the analysis. Default is 0 b
 --mix
 ```
 
-By default, BiG-SCAPE separates the analysis according to the BGC product and will create network directories for each class (see [BiG-SCAPE classes](BiG-SCAPE classes)). Toggle to include an analysis mixing all classes. As BiG-SCAPE needs to calculate an all-vs-all distance network, this might use a lot of memory.
+By default, BiG-SCAPE separates the analysis according to the BGC product and will create network directories for each class (see BiG-SCAPE classes). Toggle to include an analysis mixing all classes. As BiG-SCAPE needs to calculate an all-vs-all distance network, this might use a lot of memory.
 
 
 ## No classify
@@ -367,9 +367,6 @@ By default, BiG-SCAPE will perform a second layer of clustering to group GCFs in
 
 Cutoff Parameters for which clustering families into clans will be performed in raw distance. First value is the cutoff used for finding GCFs that will be used for Clan calling (default: 0.3). If this `GCF cutoff value` is not included within `--cutoffs`, it will be added automatically. Second value is the `GCC cutoff value` for clustering families into clans (default: 0.7). Average distance between members of each pair of GCFs are used as inter-GCF distance. Every pair of GCFs linked with a distance of `GCC cutoff value` or less will be taken into account. Example: `--clan_cutoff 0.5 0.8`)
 
-Learn more about [GCFs and GCCs](GCFs and GCCs).
-
-
 ## Hybrids
 
 ```
@@ -385,7 +382,7 @@ By default, BGCs with hybrid predicted products from the PKS/NRPS Hybrids and Ot
 --mode {global,glocal,auto}
 ```
 
-Alignment mode used when comparing each pair of gene clusters. `global`: the whole list of domains of each BGC are compared; `glocal` (default): Longest Common Subcluster mode. In it, the subset of the domains used to calculate distance is redefined by finding the longest slice of common domain content per gene in both BGCs, then expands each slice. `auto`: use glocal mode when at least one of the BGCs in each pair has the `contig_edge` annotation from antiSMASH v4+, otherwise use global mode on that pair. Learn more about the alignment modes [here](alignment)
+Alignment mode used when comparing each pair of gene clusters. `global`: the whole list of domains of each BGC are compared; `glocal` (default): Longest Common Subcluster mode. In it, the subset of the domains used to calculate distance is redefined by finding the longest slice of common domain content per gene in both BGCs, then expands each slice. `auto`: use glocal mode when at least one of the BGCs in each pair has the `contig_edge` annotation from antiSMASH v4+, otherwise use global mode on that pair.
 
 
 ## Anchorfile
@@ -394,7 +391,7 @@ Alignment mode used when comparing each pair of gene clusters. `global`: the who
 --anchorfile ANCHORFILE
 ```
 
-Point to a custom anchor file. Default is `anchor_domains.txt`, included in with the repository. Learn more about the anchor file [here](anchor file).
+Point to a custom anchor file. Default is `anchor_domains.txt`, included in with the repository.
 
 
 ## Force hmmscan

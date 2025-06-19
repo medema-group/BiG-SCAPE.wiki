@@ -1,11 +1,11 @@
 ## How BiG-SCAPE Cluster works, in a nutshell
 
-BiG-SCAPE 2 can be run in 3 [workflows](02.-BiG-SCAPE-Workflows): [Cluster](02.-BiG-SCAPE-Workflows#big-scape-cluster), 
-[Query](02.-BiG-SCAPE-Workflows#big-scape-query), and [Benchmark](02.-BiG-SCAPE-Workflows#big-scape-benchmark).
+BiG-SCAPE 2 can be run in 4 [workflows](02.-BiG-SCAPE-Workflows): [Cluster](02.-BiG-SCAPE-Workflows#big-scape-cluster), 
+[Query](02.-BiG-SCAPE-Workflows#big-scape-query), [Dereplicate](02.-BiG-SCAPE-Workflows#big-scape-dereplicate) and [Benchmark](02.-BiG-SCAPE-Workflows#big-scape-benchmark).
 
 `bigscape cluster` performs clustering of BGCs into GCFs. This is the equivalent of running BiG-SCAPE 1’s 
 bigscape.py. With `bigscape query` you can search for BGCs that show similarity to a user provided query 
-BGC/.gbk, and `bigscape benchmark` compares the results of a BiG-SCAPE 2 Cluster mode run, BiG-SCAPE 1 
+BGC/.gbk. `bigscape dereplicate` performs a protein sequence based redundancy analysis to remove near-identical sequences, and `bigscape benchmark` compares the results of a BiG-SCAPE 2 Cluster mode run, BiG-SCAPE 1 
 run or [BiG-SLiCE](https://github.com/medema-group/bigslice) run against a user-provided set 
 of BGC <-> GCF assignments.
 
@@ -19,7 +19,7 @@ aligned (based on a user-defined alignment mode) which allows the [region to com
 to be defined. Then, the pairwise [distance](09.-Distance-Calculation) between the pair of BGCs is calculated as the 
 weighted combination of the Jaccard, Adjacency Index (AI) and Domain Sequence Similarity (DSS) indices 
 (more detail [here](09.-Distance-Calculation#Weight_Distribution)). A cutoff is then applied to these distance 
-values, and clustering with [Affinity propagation](http://www.psi.toronto.edu/affinitypropagation/faq.html) is 
+values, and clustering with [Affinity propagation](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AffinityPropagation.html#sklearn.cluster.AffinityPropagation) is 
 applied to generate Gene Cluster Families (GCFs). BiG-SCAPE 2 also allows more than one cutoff to be provided 
 per run, in which case a set of GCFs will be generated for each cutoff.
 

@@ -3,6 +3,8 @@
 BiG-SCAPE 2 can be run in 4 [workflows](02.-BiG-SCAPE-Workflows): [Cluster](02.-BiG-SCAPE-Workflows#big-scape-cluster), 
 [Query](02.-BiG-SCAPE-Workflows#big-scape-query), [Dereplicate](02.-BiG-SCAPE-Workflows#big-scape-dereplicate) and [Benchmark](02.-BiG-SCAPE-Workflows#big-scape-benchmark).
 
+![Workflow overview](https://github.com/medema-group/BiG-SCAPE/wiki/figures/Fig_1_scaled.pdf)
+
 `bigscape cluster` performs clustering of BGCs into GCFs. This is the equivalent of running BiG-SCAPE 1’s 
 bigscape.py. With `bigscape query` you can search for BGCs that show similarity to a user provided query 
 BGC/.gbk. `bigscape dereplicate` performs a protein sequence based redundancy analysis to remove near-identical sequences, and `bigscape benchmark` compares the results of a BiG-SCAPE 2 Cluster mode run, BiG-SCAPE 1 
